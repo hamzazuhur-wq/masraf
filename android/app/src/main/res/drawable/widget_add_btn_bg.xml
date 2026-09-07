@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quick Add action button — Phase 4 polish.
+  Baitna primary control:
+    - Solid black oval (matches segmented control / FAB style)
+    - Subtle inner highlight for "raised" feel
+    - Press feedback via state-aware ripple
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#1A1A1A" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <!-- Subtle drop shadow under button -->
+            <item android:bottom="2dp">
+                <shape android:shape="oval">
+                    <solid android:color="#15000000" />
+                </shape>
+            </item>
+            <!-- Main solid black -->
+            <item android:bottom="2dp">
+                <shape android:shape="oval">
+                    <solid android:color="#0A0A0A" />
+                </shape>
+            </item>
+            <!-- Inner top highlight -->
+            <item android:bottom="2dp">
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="linear"
+                        android:angle="270"
+                        android:startColor="#20FFFFFF"
+                        android:endColor="#00FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

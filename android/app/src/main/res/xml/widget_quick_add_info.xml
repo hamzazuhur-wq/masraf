@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quick Add Widget metadata.
+  - 2x2 default cells (typical ~180x180dp)
+  - 1x1 minimum (very compact, still shows "+" and tiny label)
+  - 4x4 maximum (gives room for richer layout in Phase 4)
+  - previewLayout shown in widget picker (uses our actual layout)
+  - targetCellWidth/Height (API 31+) gives hint to launcher
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:minResizeWidth="57dp"
+    android:minResizeHeight="51dp"
+    android:maxResizeWidth="600dp"
+    android:maxResizeHeight="600dp"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_quick_add"
+    android:previewLayout="@layout/widget_quick_add"
+    android:previewImage="@drawable/widget_quick_add_preview"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_quick_add_description" />

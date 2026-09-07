@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quick Add widget layout — Phase 4.
+  Design:
+    - "بيتنا" small wordmark (top, secondary ink)
+    - "إضافة معاملة" primary label (large, bold)
+    - Big black "+" action (48dp, same as Baitna segmented control)
+    - RTL aware: padding favours visual balance in Arabic context
+    - Tappable surface: root + button both launch (Phase 3)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_quick_add_bg"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp"
+    android:gravity="top|start"
+    android:clickable="true"
+    android:focusable="true"
+    android:layoutDirection="locale">
+
+    <!-- Brand wordmark: "بيتنا" -->
+    <TextView
+        android:id="@+id/widget_brand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/widget_brand"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="#8A8A8A"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.02" />
+
+    <!-- "إضافة معاملة" — primary label -->
+    <TextView
+        android:id="@+id/widget_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/widget_add_tx"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="#0A0A0A"
+        android:fontFamily="sans-serif-medium" />
+
+    <!-- Spacer + action button pushed to bottom-end -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="4dp">
+
+        <ImageButton
+            android:id="@+id/widget_add_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="end|bottom"
+            android:background="@drawable/widget_add_btn_bg"
+            android:src="@drawable/widget_ic_add"
+            android:contentDescription="@string/widget_add_tx"
+            android:scaleType="centerInside"
+            android:padding="12dp" />
+    </FrameLayout>
+</LinearLayout>

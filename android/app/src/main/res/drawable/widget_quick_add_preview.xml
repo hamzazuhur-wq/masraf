@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Preview shown in Android's widget picker.
+  Same look as the actual widget so users see what they get.
+  Phase 4: matches new glass-style background.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#F4F4F2" />
+            <corners android:radius="22dp" />
+            <stroke android:width="1dp" android:color="#E5E5E7" />
+        </shape>
+    </item>
+    <item android:gravity="end|bottom" android:end="16dp" android:bottom="16dp">
+        <shape android:shape="oval">
+            <solid android:color="#0A0A0A" />
+            <size android:width="48dp" android:height="48dp" />
+        </shape>
+    </item>
+</layer-list>

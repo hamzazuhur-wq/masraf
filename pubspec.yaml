@@ -1,0 +1,70 @@
+name: baytna
+description: "بيتنا — تطبيق مالية عائلية متعدد المساحات (مونوكروم)"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_localizations:
+    sdk: flutter
+
+  # --- Supabase ---
+  supabase_flutter: ^2.10.0
+  # --- State ---
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+  # --- Local DB (offline-first) ---
+  drift: ^2.26.0
+  sqlite3_flutter_libs: ^0.5.24
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  # --- Routing ---
+  go_router: ^15.0.0
+  # --- UI / utils ---
+  google_fonts: ^6.2.0
+  intl: ^0.20.2
+  flutter_svg: ^2.1.0
+  share_plus: ^11.0.0
+  cached_network_image: ^3.4.1
+  url_launcher: ^6.3.1
+  image_picker: ^1.1.2
+  share_handler: ^0.0.25
+  file_picker: ^8.1.6
+  shimmer: ^3.0.0
+  # charts (lightweight, monochrome-friendly)
+  fl_chart: ^0.70.2
+  shared_preferences: ^2.3.3
+  app_links: ^6.1.0
+  home_widget: ^0.9.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.15
+  riverpod_generator: ^2.6.1
+  drift_dev: ^2.26.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+        - asset: assets/fonts/Tajawal-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Tajawal-ExtraBold.ttf
+          weight: 800
+
+  assets:
+    - assets/icons/

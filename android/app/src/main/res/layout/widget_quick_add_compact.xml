@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_quick_add_bg"
+    android:padding="8dp"
+    android:layoutDirection="locale">
+    <ImageButton
+        android:id="@+id/widget_add_button"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_add_btn_bg"
+        android:src="@drawable/widget_ic_add"
+        android:contentDescription="@string/widget_add_tx"
+        android:scaleType="center"
+        android:padding="12dp" />
+</FrameLayout>

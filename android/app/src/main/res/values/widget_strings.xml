@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Quick Add widget (Phase 2 — minimal foundation) -->
+    <string name="widget_brand">بيتنا</string>
+    <string name="widget_add_tx">إضافة معاملة</string>
+    <string name="widget_quick_add_description">إفتح بيتنا مباشرة على شاشة إضافة معاملة جديدة</string>
+    <string name="widget_quick_add_label">إضافة معاملة سريعة</string>
+</resources>
