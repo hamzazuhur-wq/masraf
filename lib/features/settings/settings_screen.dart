@@ -374,7 +374,7 @@ class _WorkspaceSettingsState extends ConsumerState<_WorkspaceSettings> {
           await resetWorkspaceData(widget.workspace.id);
           ref.invalidate(operationsProvider);
                     ref.invalidate(selectedWorkspaceProvider);
-                    ref.invalidate(workspaceCategoriesProvider(widget.workspace.id));
+                    ref.invalidate(workspaceSettingsCategoriesProvider(widget.workspace.id));
           if (mounted) _message(context.tr('clear_space_data_success'));
         } catch (error) {
           _message(context.tr('err_delete_ws_detail', {'error': error.toString()}));
