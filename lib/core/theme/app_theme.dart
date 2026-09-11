@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 
 import 'tokens.dart';
+import '../motion/motion_theme.dart';
 
 class AppTheme {
   static ThemeData light() => ThemeData(
@@ -13,6 +14,15 @@ class AppTheme {
         scaffoldBackgroundColor: AppTokens.bg,
         fontFamily: AppTokens.font,
         primaryColor: AppTokens.ink,
+        pageTransitionsTheme: PageTransitionsTheme(
+          builders: {
+            TargetPlatform.android: _SpringPageTransitionsBuilder(),
+            TargetPlatform.iOS: _SpringPageTransitionsBuilder(),
+            TargetPlatform.windows: _SpringPageTransitionsBuilder(),
+            TargetPlatform.linux: _SpringPageTransitionsBuilder(),
+            TargetPlatform.macOS: _SpringPageTransitionsBuilder(),
+          },
+        ),
         colorScheme: const ColorScheme.light(
           primary: AppTokens.ink,
           onPrimary: AppTokens.bg,
@@ -125,11 +135,20 @@ class AppTheme {
       );
 
   static ThemeData dark() => ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: AppTokens.bgDark,
-        fontFamily: AppTokens.font,
-        primaryColor: AppTokens.inkDark,
+          useMaterial3: true,
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: AppTokens.bgDark,
+          fontFamily: AppTokens.font,
+          primaryColor: AppTokens.inkDark,
+          pageTransitionsTheme: PageTransitionsTheme(
+            builders: {
+              TargetPlatform.android: _SpringPageTransitionsBuilder(),
+              TargetPlatform.iOS: _SpringPageTransitionsBuilder(),
+              TargetPlatform.windows: _SpringPageTransitionsBuilder(),
+              TargetPlatform.linux: _SpringPageTransitionsBuilder(),
+              TargetPlatform.macOS: _SpringPageTransitionsBuilder(),
+            },
+          ),
         colorScheme: const ColorScheme.dark(
           primary: AppTokens.inkDark,
           onPrimary: AppTokens.bgDark,
@@ -236,8 +255,40 @@ class AppTheme {
           elevation: 0,
         ),
         bottomSheetTheme: const BottomSheetThemeData(
-          backgroundColor: Colors.transparent,
-          modalBackgroundColor: Colors.transparent,
-        ),
-      );
-}
+                  backgroundColor: Colors.transparent,
+                  modalBackgroundColor: Colors.transparent,
+                ),
+              );
+        }
+
+        /// محوّل انتقال صفحة iOS-style — spring slide + fade + subtle scale.
+        class _SpringPageTransitionsBuilder extends PageTransitionsBuilder {
+          const _SpringPageTransitionsBuilder();
+
+          @override
+          Widget buildTransitions<T>(
+            PageRoute<T> route,
+            BuildContext context,
+            Animation<double> animation,
+            Animation<double> secondaryAnimation,
+            Widget child,
+          ) {
+            final curved = CurvedAnimation(
+              parent: animation,
+              curve: MotionTheme.pageSpringCurve(),
+              reverseCurve: MotionTheme.pageSpringCurve().flipped,
+            );
+            final isRtl = Directionality.of(context) == TextDirection.rtl;
+            final offset = Offset(isRtl ? -0.06 : 0.06, 0.0);
+            return SlideTransition(
+              position: Tween<Offset>(begin: offset, end: Offset.zero).animate(curved),
+              child: FadeTransition(
+                opacity: Tween<double>(begin: 0.0, end: 1.0).animate(curved),
+                child: ScaleTransition(
+                  scale: Tween<double>(begin: 0.985, end: 1.0).animate(curved),
+                  child: child,
+                ),
+              ),
+            );
+          }
+        }

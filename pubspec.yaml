@@ -31,6 +31,9 @@ dependencies:
   google_fonts: ^6.2.0
   intl: ^0.20.2
   flutter_svg: ^2.1.0
+  # --- Motion (iOS-style springs) ---
+  motor: ^1.1.0
+  flutter_animate: ^4.5.2
   share_plus: ^11.0.0
   cached_network_image: ^3.4.1
   url_launcher: ^6.3.1

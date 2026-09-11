@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../widgets/app_nav_bar.dart';
+import '../motion/motion_theme.dart';
 import '../../state/providers/auth_providers.dart';
 import '../../state/providers/workspace_providers.dart';
 import '../../features/auth/login_screen.dart';
@@ -23,18 +24,24 @@ Page<void> _motionPage(GoRouterState state, Widget child) {
   return CustomTransitionPage<void>(
     key: state.pageKey,
     child: child,
-    transitionDuration: const Duration(milliseconds: 250),
-    reverseTransitionDuration: const Duration(milliseconds: 180),
+    transitionDuration: MotionTheme.pageTransitionDuration,
+    reverseTransitionDuration: MotionTheme.pageReverseDuration,
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
       final curved = CurvedAnimation(
         parent: animation,
-        curve: Curves.easeOutCubic,
-        reverseCurve: Curves.easeInCubic,
+        curve: MotionTheme.pageSpringCurve(),
+        reverseCurve: MotionTheme.pageSpringCurve().flipped,
       );
-      return FadeTransition(
-        opacity: curved,
-        child: ScaleTransition(
-          scale: Tween<double>(begin: 0.98, end: 1.0).animate(curved),
+      // اتجاه LTR/RTL حسب لغة التطبيق
+      final isRtl = Directionality.of(context) == TextDirection.rtl;
+      final slideBegin = Offset(isRtl ? -0.05 : 0.05, 0.0);
+      return SlideTransition(
+        position: Tween<Offset>(
+          begin: slideBegin,
+          end: Offset.zero,
+        ).animate(curved),
+        child: FadeTransition(
+          opacity: Tween<double>(begin: 0.0, end: 1.0).animate(curved),
           child: child,
         ),
       );

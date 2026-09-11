@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_l10n.dart';
 import '../theme/tokens.dart';
+import '../motion/motion_theme.dart';
 import 'glass_card.dart';
 
 class AppNavBar extends StatefulWidget {
@@ -50,9 +51,9 @@ class _AppNavBarState extends State<AppNavBar>
   void initState() {
     super.initState();
     _ctrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 200),
-    );
+          vsync: this,
+          duration: MotionTheme.pageTransitionDuration,
+        );
     _indexAnim = AlwaysStoppedAnimation(widget.currentIndex.toDouble());
     _pillColorAnim = AlwaysStoppedAnimation(Colors.black);
     _prevIndex = widget.currentIndex;
