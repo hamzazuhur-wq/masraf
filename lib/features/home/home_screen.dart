@@ -4,10 +4,12 @@ library;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/motion/motion_theme.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/l10n/app_l10n.dart';
 import '../../core/widgets/app_top_bar.dart';
@@ -228,6 +230,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
+  Widget _staggerEntry(Widget child, int index) {
+    return child
+        .animate(delay: Duration(milliseconds: index * 80))
+        .fadeIn(duration: 300.ms)
+        .slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic)
+        .scale(begin: Offset(0.97, 0.97), duration: 300.ms, curve: Curves.easeOutCubic);
+  }
+
   @override
   Widget build(BuildContext context) {
     final workspace = ref.watch(selectedWorkspaceProvider).valueOrNull;
@@ -329,117 +339,99 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: ListView(
                         padding: EdgeInsets.fromLTRB(16, 4, 16, 24),
                         children: [
-                          GlassCard(
-                            strong: true,
-                            raised: true,
-                            margin: EdgeInsets.zero,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  context.tr('home_balance_current'),
-                                  style: AppTokens.caption,
-                                ),
-                                SizedBox(height: 6),
-                                Text(
-                                  _money(data.balanceTry, 'TRY'),
-                                  style: AppTokens.display,
-                                ),
-                                SizedBox(height: 4),
-                                Text(
-                                  context.tr('home_balance_desc'),
-                                  style: AppTokens.caption,
-                                ),
-                                if (data.balanceUsd != 0) ...[
-                                  SizedBox(height: 8),
-                                  Text(
-                                    _money(data.balanceUsd, 'USD'),
-                                    style: AppTokens.h1,
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 4),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _MetricCard(
-                                  label: context.tr('home_expenses'),
-                                  value: _money(data.expenseTry, 'TRY'),
-                                  icon: Icons.arrow_upward_rounded,
-                                ),
-                              ),
-                              Expanded(
-                                child: _MetricCard(
-                                  label: context.tr('home_incomes'),
-                                  value: _money(data.incomeTry, 'TRY'),
-                                  icon: Icons.arrow_downward_rounded,
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 12),
-                          AnimatedScale(
-                            scale: 1.0,
-                            duration: Duration(milliseconds: 220),
-                            curve: Curves.easeOutCubic,
-                            child: AnimatedContainer(
-                              duration: Duration(milliseconds: 220),
-                              curve: Curves.easeOutCubic,
-                              height: 150,
-                              child: GlassCard(
-                                margin: EdgeInsets.zero,
-                                strong: true,
-                                raised: true,
-                                padding: EdgeInsets.zero,
-                                child: InkWell(
-                                  borderRadius: BorderRadius.circular(24),
-                                  onTap: () => _openAdd(context, ref, workspace),
-                                  child: Center(
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          Icons.add_circle_outline_rounded,
-                                          size: 32,
-                                          color: AppTokens.inkOf(context),
-                                        ),
-                                        SizedBox(width: 12),
-                                        Text(
-                                          context.tr('add_tx'),
-                                          style: AppTokens.h1,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          SizedBox(height: 16),
-                          Text(context.tr('home_recent'), style: AppTokens.h1),
-                          SizedBox(height: 4),
-                          if (data.recent.isEmpty)
-                            GlassCard(
-                              margin: EdgeInsets.zero,
-                              child: Text(
-                                context.tr('home_empty'),
-                                style: AppTokens.body,
-                              ),
-                            )
-                          else
-                            ...data.recent.map(
-                              (tx) => _TransactionCard(
-                                transaction: tx,
-                                money: _money,
-                                onEdit: () => _openEditHome(context, tx),
-                                onAttachment: tx.attachment?.trim().isNotEmpty == true
-                                    ? () => showAttachmentViewer(context, tx.attachment!)
-                                    : null,
-                              ),
-                            ),
-                        ],
+                                                  _staggerEntry(
+                                                    GlassCard(
+                                                      strong: true,
+                                                      raised: true,
+                                                      margin: EdgeInsets.zero,
+                                                      child: Column(
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          Text(
+                                                            context.tr('home_balance_current'),
+                                                            style: AppTokens.caption,
+                                                          ),
+                                                          SizedBox(height: 6),
+                                                          Text(
+                                                            _money(data.balanceTry, 'TRY'),
+                                                            style: AppTokens.display,
+                                                          ),
+                                                          SizedBox(height: 4),
+                                                          Text(
+                                                            context.tr('home_balance_desc'),
+                                                            style: AppTokens.caption,
+                                                          ),
+                                                          if (data.balanceUsd != 0) ...[
+                                                            SizedBox(height: 8),
+                                                            Text(
+                                                              _money(data.balanceUsd, 'USD'),
+                                                              style: AppTokens.h1,
+                                                            ),
+                                                          ],
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    0,
+                                                  ),
+                                                  _staggerEntry(SizedBox(height: 4), 1),
+                                                  _staggerEntry(
+                                                    Row(
+                                                      children: [
+                                                        Expanded(
+                                                          child: _MetricCard(
+                                                            label: context.tr('home_expenses'),
+                                                            value: _money(data.expenseTry, 'TRY'),
+                                                            icon: Icons.arrow_upward_rounded,
+                                                          ),
+                                                        ),
+                                                        Expanded(
+                                                          child: _MetricCard(
+                                                            label: context.tr('home_incomes'),
+                                                            value: _money(data.incomeTry, 'TRY'),
+                                                            icon: Icons.arrow_downward_rounded,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    2,
+                                                  ),
+                                                  _staggerEntry(SizedBox(height: 12), 3),
+                                                  _staggerEntry(
+                                                                                                      _PressableAddCard(
+                                                                                                        onTap: () => _openAdd(context, ref, workspace),
+                                                                                                        label: context.tr('add_tx'),
+                                                                                                      ),
+                                                                                                      4,
+                                                                                                    ),
+                                                  _staggerEntry(SizedBox(height: 16), 5),
+                                                  _staggerEntry(Text(context.tr('home_recent'), style: AppTokens.h1), 6),
+                                                  _staggerEntry(SizedBox(height: 4), 7),
+                                                  if (data.recent.isEmpty)
+                                                    _staggerEntry(
+                                                      GlassCard(
+                                                        margin: EdgeInsets.zero,
+                                                        child: Text(
+                                                          context.tr('home_empty'),
+                                                          style: AppTokens.body,
+                                                        ),
+                                                      ),
+                                                      8,
+                                                    )
+                                                  else
+                                                    ...data.recent.asMap().entries.map(
+                                                      (entry) => _staggerEntry(
+                                                        _TransactionCard(
+                                                          transaction: entry.value,
+                                                          money: _money,
+                                                          onEdit: () => _openEditHome(context, entry.value),
+                                                          onAttachment: entry.value.attachment?.trim().isNotEmpty == true
+                                                              ? () => showAttachmentViewer(context, entry.value.attachment!)
+                                                              : null,
+                                                        ),
+                                                        entry.key + 8,
+                                                      ),
+                                                    ),
+                                                ],
                       ),
                     );
                   },
@@ -638,6 +630,65 @@ class _MessageCard extends StatelessWidget {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// كارد "إضافة عملية" — الزر الرئيسي للإضافة.
+/// ارتفاع 150dp، scale 0.97 عند الضغط، ripple ناعم.
+class _PressableAddCard extends StatefulWidget {
+  final VoidCallback onTap;
+  final String label;
+
+  const _PressableAddCard({
+      required this.onTap,
+      required this.label,
+    });
+
+  @override
+  State<_PressableAddCard> createState() => _PressableAddCardState();
+}
+
+class _PressableAddCardState extends State<_PressableAddCard> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedScale(
+      scale: _pressed ? MotionTheme.pressScaleDown : MotionTheme.pressScaleUp,
+      duration: MotionTheme.quickInteractionDuration,
+      curve: Curves.easeOutCubic,
+      child: GlassCard(
+        margin: EdgeInsets.zero,
+        strong: true,
+        raised: true,
+        padding: EdgeInsets.zero,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: widget.onTap,
+          onHighlightChanged: (v) => setState(() => _pressed = v),
+          child: SizedBox(
+            height: 150,
+            child: Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.add_circle_outline_rounded,
+                    size: 32,
+                    color: AppTokens.inkOf(context),
+                  ),
+                  SizedBox(width: 12),
+                  Text(
+                    widget.label,
+                    style: AppTokens.h1,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
