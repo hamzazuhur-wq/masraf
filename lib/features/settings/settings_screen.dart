@@ -18,6 +18,7 @@ import '../../data/remote/supabase_client.dart';
 import '../../features/members/member_profile_sheet.dart';
 import '../../features/settings/profile_screen.dart';
 import '../../features/workspaces/workspaces_screen.dart';
+import '../../state/providers/operations_providers.dart';
 import '../../state/providers/settings_providers.dart';
 import '../../state/providers/theme_providers.dart';
 import '../../state/providers/workspace_providers.dart';
@@ -343,9 +344,42 @@ class _WorkspaceSettingsState extends ConsumerState<_WorkspaceSettings> {
       persistSelectedWorkspace(null);
       if (mounted) context.go('/workspaces');
     } catch (error) {
-      _message(context.tr('err_delete_ws_detail', {'error': error.toString()}));
-    }
-  }
+          _message(context.tr('err_delete_ws_detail', {'error': error.toString()}));
+        }
+      }
+
+      Future<void> _resetSpaceData() async {
+        final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(context.tr('clear_space_data_confirm_title')),
+            content: Text(context.tr('clear_space_data_confirm_body')),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(context.tr('cancel')),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(
+                  context.tr('clear_space_data'),
+                  style: TextStyle(color: Colors.orange),
+                ),
+              ),
+            ],
+          ),
+        );
+        if (confirmed != true) return;
+        try {
+          await resetWorkspaceData(widget.workspace.id);
+          ref.invalidate(operationsProvider);
+                    ref.invalidate(selectedWorkspaceProvider);
+                    ref.invalidate(workspaceCategoriesProvider(widget.workspace.id));
+          if (mounted) _message(context.tr('clear_space_data_success'));
+        } catch (error) {
+          _message(context.tr('err_delete_ws_detail', {'error': error.toString()}));
+        }
+      }
 
   void _showInviteHelp() {
     showDialog<void>(
@@ -542,13 +576,19 @@ class _WorkspaceSettingsState extends ConsumerState<_WorkspaceSettings> {
           ),
         ),
         if (canManage) ...[
-          SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: _deleteWorkspace,
-            icon: Icon(Icons.delete_forever_outlined),
-            label: Text(context.tr('delete_workspace')),
-          ),
-        ],
+                  SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    onPressed: _resetSpaceData,
+                    icon: Icon(Icons.cleaning_services_outlined),
+                    label: Text(context.tr('clear_space_data')),
+                  ),
+                  SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: _deleteWorkspace,
+                    icon: Icon(Icons.delete_forever_outlined),
+                    label: Text(context.tr('delete_workspace')),
+                  ),
+                ],
       ],
     );
   }

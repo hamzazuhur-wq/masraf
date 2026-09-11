@@ -148,6 +148,14 @@ Future<void> updateWorkspaceExchangeRate({
       .eq('id', workspaceId);
 }
 
+/// تصفير جميع بيانات المساحة (المعاملات والتصنيفات) مع الحفاظ على المساحة والأعضاء.
+Future<void> resetWorkspaceData(String workspaceId) async {
+  // 1. حذف جميع المعاملات
+  await supabase.from('transactions').delete().eq('workspace_id', workspaceId);
+  // 2. حذف جميع التصنيفات
+  await supabase.from('categories').delete().eq('workspace_id', workspaceId);
+}
+
 Future<void> deleteWorkspace(String workspaceId) async {
   await supabase.from('workspaces').delete().eq('id', workspaceId);
 }
