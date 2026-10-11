@@ -4,6 +4,7 @@ library;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/l10n/app_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -314,15 +315,19 @@ class _OperationsBody extends StatelessWidget {
                   : context.tr('auto_115'),
             )
           else
-            ...records.map(
-              (record) => _OperationCard(
-                record: record,
+            ...records.asMap().entries.map(
+              (entry) => _OperationCard(
+                record: entry.value,
                 money: money,
-                onEdit: () => onEdit(record),
-                onOpenAttachment: record.transaction.attachment == null
+                onEdit: () => onEdit(entry.value),
+                onOpenAttachment: entry.value.transaction.attachment == null
                     ? null
-                    : () => onOpenAttachment(record),
-              ),
+                    : () => onOpenAttachment(entry.value),
+              )
+                  .animate(delay: Duration(milliseconds: entry.key * 80))
+                  .fadeIn(duration: 300.ms)
+                  .slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic)
+                  .scale(begin: Offset(0.97, 0.97), duration: 300.ms, curve: Curves.easeOutCubic),
             ),
         ],
       ),

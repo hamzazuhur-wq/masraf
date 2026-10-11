@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
@@ -189,64 +190,98 @@ class _SettingsHome extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
-        Text(context.tr('settings'), style: AppTokens.h1),
-        SizedBox(height: 8),
-        Text(
-          context.tr('settings_subtitle', {'name': workspace.name}),
-          style: AppTokens.caption,
-        ),
-        SizedBox(height: 20),
-        _SettingsTile(
-          key: ValueKey('settings-profile-tile'),
-          icon: Icons.person_outline,
-          title: context.tr('profile'),
-          subtitle: context.tr('profile_sub'),
-          onTap: onProfile,
-        ),
-        _SettingsTile(
-          key: ValueKey('settings-workspace-tile'),
-          icon: Icons.groups_outlined,
-          title: context.tr('workspace_members'),
-          subtitle: context.tr('workspace_members_sub'),
-          onTap: onWorkspace,
-        ),
-        _SettingsTile(
-          key: ValueKey('settings-categories-tile'),
-          icon: Icons.category_outlined,
-          title: context.tr('categories'),
-          subtitle: context.tr('categories_sub'),
-          onTap: onCategories,
-        ),
-        _SettingsTile(
-                  icon: Icons.swap_horiz_outlined,
-                  title: context.tr('switch_workspace'),
-                  subtitle: workspace.name,
-                  onTap: onSwitchWorkspace,
+        _staggerEntry(Text(context.tr('settings'), style: AppTokens.h1), 0),
+                _staggerEntry(SizedBox(height: 8), 1),
+                _staggerEntry(
+                  Text(
+                    context.tr('settings_subtitle', {'name': workspace.name}),
+                    style: AppTokens.caption,
+                  ),
+                  2,
                 ),
-                _SettingsTile(
-                  icon: Icons.contrast_outlined,
-                  title: context.tr('appearance'),
-          subtitle: context.tr('appearance_sub'),
-          onTap: onAppearance,
-        ),
-        _SettingsTile(
-          icon: Icons.language_outlined,
-          title: context.tr('language'),
-          subtitle: context.tr('language_sub'),
-          onTap: onLanguage,
-        ),
-        _SettingsTile(
-          icon: Icons.info_outline,
-          title: context.tr('about'),
-          subtitle: context.tr('about_sub'),
-          onTap: onAbout,
-        ),
-        SizedBox(height: 10),
-        AppButton(label: context.tr('sign_out'), onPressed: onSignOut),
-      ],
-    );
-  }
-}
+                _staggerEntry(SizedBox(height: 20), 3),
+                _staggerEntry(
+                  _SettingsTile(
+                    key: ValueKey('settings-profile-tile'),
+                    icon: Icons.person_outline,
+                    title: context.tr('profile'),
+                    subtitle: context.tr('profile_sub'),
+                    onTap: onProfile,
+                  ),
+                  4,
+                ),
+                _staggerEntry(
+                  _SettingsTile(
+                    key: ValueKey('settings-workspace-tile'),
+                    icon: Icons.groups_outlined,
+                    title: context.tr('workspace_members'),
+                    subtitle: context.tr('workspace_members_sub'),
+                    onTap: onWorkspace,
+                  ),
+                  5,
+                ),
+                _staggerEntry(
+                  _SettingsTile(
+                    key: ValueKey('settings-categories-tile'),
+                    icon: Icons.category_outlined,
+                    title: context.tr('categories'),
+                    subtitle: context.tr('categories_sub'),
+                    onTap: onCategories,
+                  ),
+                  6,
+                ),
+        _staggerEntry(
+                  _SettingsTile(
+                    icon: Icons.swap_horiz_outlined,
+                    title: context.tr('switch_workspace'),
+                    subtitle: workspace.name,
+                    onTap: onSwitchWorkspace,
+                  ),
+                  7,
+                ),
+                _staggerEntry(
+                  _SettingsTile(
+                    icon: Icons.contrast_outlined,
+                    title: context.tr('appearance'),
+                    subtitle: context.tr('appearance_sub'),
+                    onTap: onAppearance,
+                  ),
+                  8,
+                ),
+                _staggerEntry(
+                  _SettingsTile(
+                    icon: Icons.language_outlined,
+                    title: context.tr('language'),
+                    subtitle: context.tr('language_sub'),
+                    onTap: onLanguage,
+                  ),
+                  9,
+                ),
+                _staggerEntry(
+                  _SettingsTile(
+                    icon: Icons.info_outline,
+                    title: context.tr('about'),
+                    subtitle: context.tr('about_sub'),
+                    onTap: onAbout,
+                  ),
+                  10,
+                ),
+                _staggerEntry(SizedBox(height: 10), 11),
+                _staggerEntry(
+                  AppButton(label: context.tr('sign_out'), onPressed: onSignOut),
+                  12,
+                ),
+              ],
+            );
+          }
+
+          Widget _staggerEntry(Widget child, int index) {
+            return child
+                .animate(delay: Duration(milliseconds: index * 60))
+                .fadeIn(duration: 300.ms)
+                .slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic);
+          }
+        }
 
 class _SettingsTile extends StatelessWidget {
   final IconData icon;

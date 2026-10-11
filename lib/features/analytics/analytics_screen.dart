@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -192,51 +193,52 @@ class _AnalyticsBody extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
-          Row(
-            children: [
-              Expanded(child: Text(context.tr('analytics_summary'), style: AppTokens.h1)),
-              Text(
-                context.tr('records_count_detail', {'count': records.length.toString(), 'total': totalCount.toString()}),
-                style: AppTokens.caption,
-              ),
-            ],
-          ),
-          SizedBox(height: 10),
-          _AnalyticsTypeBar(selected: typeFilter, onChanged: onTypeChanged),
-          SizedBox(height: 8),
-          _AnalyticsDetailFilters(
-            dateFilter: dateFilter,
-            categoryFilter: categoryFilter,
-            categoryOptions: categoryOptions,
-            onDateChanged: onDateChanged,
-            onCategoryChanged: onCategoryChanged,
-          ),
-          SizedBox(height: 14),
-          _TotalsCard(totals: totals),
-          SizedBox(height: 16),
-          if (totals.categories.isNotEmpty) ...[
-            _DonutCard(categories: totals.categories),
-            SizedBox(height: 12),
-            _WeeklyBars(records: records),
-            SizedBox(height: 16),
-          ],
-          Text(context.tr('top_categories'), style: AppTokens.h1),
-          SizedBox(height: 6),
-          if (totals.categories.isEmpty)
-            _AnalyticsMessage(
-              icon: Icons.bar_chart_outlined,
-              title: context.tr('no_data_filter'),
-              body: context.tr('change_filter_hint'),
-            )
-          else
-            ...totals.categories.entries.map(
-              (entry) => _CategorySummary(
-                name: entry.key,
-                amount: entry.value,
-                maximum: totals.maxCategoryAmount,
-              ),
-            ),
-        ],
+                  Row(
+                    children: [
+                      Expanded(child: Text(context.tr('analytics_summary'), style: AppTokens.h1)),
+                      Text(
+                        context.tr('records_count_detail', {'count': records.length.toString(), 'total': totalCount.toString()}),
+                        style: AppTokens.caption,
+                      ),
+                    ],
+                  ).animate(delay: 0.ms).fadeIn(duration: 300.ms).slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic),
+                  SizedBox(height: 10).animate(delay: 80.ms).fadeIn(duration: 300.ms),
+                  _AnalyticsTypeBar(selected: typeFilter, onChanged: onTypeChanged)
+                      .animate(delay: 160.ms).fadeIn(duration: 300.ms).slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic),
+                  SizedBox(height: 8).animate(delay: 240.ms).fadeIn(duration: 300.ms),
+                  _AnalyticsDetailFilters(
+                    dateFilter: dateFilter,
+                    categoryFilter: categoryFilter,
+                    categoryOptions: categoryOptions,
+                    onDateChanged: onDateChanged,
+                    onCategoryChanged: onCategoryChanged,
+                  ).animate(delay: 320.ms).fadeIn(duration: 300.ms).slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic),
+                  SizedBox(height: 14).animate(delay: 400.ms).fadeIn(duration: 300.ms),
+                  _TotalsCard(totals: totals).animate(delay: 400.ms).fadeIn(duration: 300.ms).slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic),
+                  SizedBox(height: 16).animate(delay: 480.ms).fadeIn(duration: 300.ms),
+                  if (totals.categories.isNotEmpty) ...[
+                    _DonutCard(categories: totals.categories).animate(delay: 480.ms).fadeIn(duration: 300.ms).slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic),
+                    SizedBox(height: 12).animate(delay: 560.ms).fadeIn(duration: 300.ms),
+                    _WeeklyBars(records: records).animate(delay: 560.ms).fadeIn(duration: 300.ms).slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic),
+                    SizedBox(height: 16).animate(delay: 640.ms).fadeIn(duration: 300.ms),
+                  ],
+                  Text(context.tr('top_categories'), style: AppTokens.h1).animate(delay: 640.ms).fadeIn(duration: 300.ms).slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic),
+                  SizedBox(height: 6).animate(delay: 720.ms).fadeIn(duration: 300.ms),
+                  if (totals.categories.isEmpty)
+                    _AnalyticsMessage(
+                      icon: Icons.bar_chart_outlined,
+                      title: context.tr('no_data_filter'),
+                      body: context.tr('change_filter_hint'),
+                    ).animate(delay: 720.ms).fadeIn(duration: 300.ms)
+                  else
+                    ...totals.categories.entries.toList().asMap().entries.map(
+                      (e) => _CategorySummary(
+                        name: e.value.key,
+                        amount: e.value.value,
+                        maximum: totals.maxCategoryAmount,
+                      ).animate(delay: Duration(milliseconds: 720 + (e.key * 60).toInt())).fadeIn(duration: 300.ms).slideY(begin: 0.05, end: 0, duration: 300.ms, curve: Curves.easeOutCubic),
+                    ),
+                ],
       ),
     );
   }

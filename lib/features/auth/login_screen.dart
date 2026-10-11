@@ -108,10 +108,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
     try {
       await auth.signInWithOAuth(
-        OAuthProvider.google,
-        redirectTo: 'io.baytna.app://login-callback/',
-        authScreenLaunchMode: LaunchMode.externalApplication,
-      );
+              OAuthProvider.google,
+              redirectTo: 'io.baytna.app://login-callback/',
+              authScreenLaunchMode: LaunchMode.inAppBrowserView,
+            );
     } on AuthException catch (e) {
       setState(() => _error = _friendlyError(e));
     } catch (e) {

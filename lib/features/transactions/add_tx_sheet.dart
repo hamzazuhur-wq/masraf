@@ -488,20 +488,18 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: AppSheet(
-        title: isEditing ? context.tr('edit_tx_title', {'name': widget.workspaceName}) : context.tr('add_tx_title_ws', {'name': widget.workspaceName}),
-        onClose: () => Navigator.of(context).pop(),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.78,
-          ),
-          child: SingleChildScrollView(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.viewPaddingOf(context).bottom + 88,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _TypeToggle(type: _type, onChanged: _changeType),
+              title: isEditing ? context.tr('edit_tx_title', {'name': widget.workspaceName}) : context.tr('add_tx_title_ws', {'name': widget.workspaceName}),
+              onClose: () => Navigator.of(context).pop(),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.78,
+                ),
+                child: SingleChildScrollView(
+                                  padding: EdgeInsets.only(bottom: 24),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                _TypeToggle(type: _type, onChanged: _changeType),
                 SizedBox(height: 14),
                 _AmountDisplay(
                   amount: _amount,

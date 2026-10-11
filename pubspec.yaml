@@ -70,4 +70,5 @@ flutter:
           weight: 800
 
   assets:
-    - assets/icons/
+      - assets/icons/
+      - .env.keys
